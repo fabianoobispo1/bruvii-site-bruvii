@@ -7,7 +7,8 @@
     "start": "next start",
     "lint": "next lint",
     "format": "prettier . --write",
-    "build": "next build"
+    "build": "next build",
+    "start:4002": "next start -p 4002"
   },
   "dependencies": {
     "@dnd-kit/sortable": "^9.0.0",
