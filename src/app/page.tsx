@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar'
 import ServiceCard from '@/components/ServiceCard'
 import ProjectCard from '@/components/ProjectCard'
 import ContactInfo from '@/components/ContactInfo'
+import { ScrollArea } from '@/components/ui/scroll-area'
 
 export default function HomePage() {
   // Adiciona um efeito para garantir que o scroll funcione corretamente
@@ -39,7 +40,7 @@ export default function HomePage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-white">
+    <ScrollArea className="min-h-screen bg-[var(--background)] text-white">
       <Navbar />
 
       {/* Hero Section */}
@@ -586,6 +587,6 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
-    </div>
+    </ScrollArea>
   )
 }
