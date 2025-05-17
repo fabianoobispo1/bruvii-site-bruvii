@@ -193,6 +193,7 @@ const authConfig = {
   jwt: {
     maxAge: 60 * 60, // 1 h
   },
+  trustHost: true,
 } satisfies NextAuthConfig
 
 export default authConfig
