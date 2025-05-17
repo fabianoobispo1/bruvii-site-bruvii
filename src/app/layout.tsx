@@ -25,7 +25,7 @@ export default async function RootLayout({
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className={'font-inter overflow-hidden'}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <SessionProvider>
             <NextTopLoader showSpinner={false} />
             <Toaster />

@@ -1,5 +1,6 @@
 import BreadCrumb from '@/components/breadcrumb'
 import { Heading } from '@/components/ui/heading'
+import { TodoList } from '@/components/TodoList'
 
 const breadcrumbItems = [
   { title: 'Lista de tarefas', link: '/dashboard/lista' },
@@ -14,7 +15,7 @@ export default function page() {
           description={'Essa e sua lista de tarefas.'}
         />
       </div>
-      {/*  <TodoList /> */}
+      <TodoList />
     </div>
   )
 }

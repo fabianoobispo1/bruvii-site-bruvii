@@ -2,79 +2,96 @@
 @tailwind components;
 @tailwind utilities;
 
-
-  @layer base {
-    :root {
-      /* Tema claro - tons de azul e verde suave */
-      --background: 200 30% 98%;
-      --foreground: 200 50% 10%;
-      --card: 200 30% 96%;
-      --card-foreground: 200 50% 10%;
-      --popover: 200 30% 98%;
-      --popover-foreground: 200 50% 10%;
-      --primary: 200 85% 45%;
-      --primary-foreground: 0 0% 100%;
-      --secondary: 160 30% 85%;
-      --secondary-foreground: 200 50% 10%;
-      --muted: 200 20% 90%;
-      --muted-foreground: 200 50% 35%;
-      --accent: 160 30% 80%;
-      --accent-foreground: 200 50% 10%;
-      --destructive: 0 85% 45%;
-      --destructive-foreground: 0 0% 100%;
-      --border: 200 30% 85%;
-      --input: 200 30% 85%;
-      --ring: 200 85% 45%;
-      --radius: 0.5rem;
-      --sidebar-background: 0 0% 98%;
-      --sidebar-foreground: 240 5.3% 26.1%;
-      --sidebar-primary: 240 5.9% 10%;
-      --sidebar-primary-foreground: 0 0% 98%;
-      --sidebar-accent: 240 4.8% 95.9%;
-      --sidebar-accent-foreground: 240 5.9% 10%;
-      --sidebar-border: 220 13% 91%;
-      --sidebar-ring: 217.2 91.2% 59.8%;
-    }
-    .dark {
-      /* Tema escuro - tons mais suaves e menos cansativos */
-      --background: 200 30% 10%;
-      --foreground: 200 30% 98%;
-      --card: 200 30% 15%;
-      --card-foreground: 200 30% 98%;
-      --popover: 200 30% 10%;
-      --popover-foreground: 200 30% 98%;
-      --primary: 200 65% 55%;
-      --primary-foreground: 0 0% 100%;
-      --secondary: 160 30% 25%;
-      --secondary-foreground: 0 0% 100%;
-      --muted: 200 20% 20%;
-      --muted-foreground: 200 30% 80%;
-      --accent: 160 30% 25%;
-      --accent-foreground: 200 30% 98%;
-      --destructive: 0 85% 45%;
-      --destructive-foreground: 0 0% 100%;
-      --border: 200 30% 25%;
-      --input: 200 30% 25%;
-      --ring: 200 65% 55%;
-      --radius: 0.5rem;
-      --sidebar-background: 240 5.9% 10%;
-      --sidebar-foreground: 240 4.8% 95.9%;
-      --sidebar-primary: 224.3 76.3% 48%;
-      --sidebar-primary-foreground: 0 0% 100%;
-      --sidebar-accent: 240 3.7% 15.9%;
-      --sidebar-accent-foreground: 240 4.8% 95.9%;
-      --sidebar-border: 240 3.7% 15.9%;
-      --sidebar-ring: 217.2 91.2% 59.8%;
-    }
-  }  
-
+@layer base {
+  :root {
+    /* Tema claro com rosa como cor principal */
+    --background: #f8f5ff;
+    --background-secondary: #f0ebfa;
+    --card-background: #ffffff;
+    --foreground: #1a0538;
+    --primary: #d400d4; /* Rosa um pouco mais escuro para melhor contraste */
+    --primary-foreground: #ffffff;
+    --primary-hover: rgba(212, 0, 212, 0.8); /* Versão com 80% de opacidade */
+    --primary-hover-10: rgba(212, 0, 212, 0.1); /* Versão com 10% de opacidade */
+    --primary-hover-20: rgba(212, 0, 212, 0.2); /* Versão com 20% de opacidade */
+    --muted-foreground: #6b5a7b;
+    --border: rgba(212, 0, 212, 0.2); /* #d400d4/20 */
+    --input-border: rgba(212, 0, 212, 0.3); /* #d400d4/30 */
+    --input-background: #ffffff;
+    --accent: #8000cc;
+    --radius: 0.5rem;
+    
+    /* Cores adicionais */
+    --card: #f8f5ff;
+    --card-foreground: #1a0538;
+    --popover: #f8f5ff;
+    --popover-foreground: #1a0538;
+    --secondary: #e6d4ff;
+    --secondary-foreground: #1a0538;
+    --muted: #f0ebfa;
+    --accent-foreground: #1a0538;
+    --destructive: #ff0033;
+    --destructive-foreground: #ffffff;
+    --input: #f0ebfa;
+    --ring: #d400d4;
+    --sidebar-background: #f8f5ff;
+    --sidebar-foreground: #6b5a7b;
+    --sidebar-primary: #d400d4;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f0ebfa;
+    --sidebar-accent-foreground: #1a0538;
+    --sidebar-border: rgba(212, 0, 212, 0.2);
+    --sidebar-ring: #d400d4;
+  }
+  
+  .dark {
+    /* Tema escuro com rosa como cor principal */
+    --background: #0d0221;
+    --background-secondary: #0a0118;
+    --card-background: #150631;
+    --foreground: #ffffff;
+    --primary: #ff00ff;
+    --primary-foreground: #ffffff;
+    --primary-hover: rgba(255, 0, 255, 0.8); /* Versão com 80% de opacidade */
+    --primary-hover-10: rgba(255, 0, 255, 0.1); /* Versão com 10% de opacidade */
+    --primary-hover-20: rgba(255, 0, 255, 0.2); /* Versão com 20% de opacidade */
+    --muted-foreground: #9ca3af; /* gray-300 */
+    --border: rgba(255, 0, 255, 0.2); /* #ff00ff/20 */
+    --input-border: rgba(255, 0, 255, 0.3); /* #ff00ff/30 */
+    --input-background: #150631;
+    --accent: #9900ff;
+    --radius: 0.5rem;
+    
+    /* Cores adicionais */
+    --card: #150631;
+    --card-foreground: #ffffff;
+    --popover: #0d0221;
+    --popover-foreground: #ffffff;
+    --secondary: #2a0a5e;
+    --secondary-foreground: #ffffff;
+    --muted: #0a0118;
+    --accent-foreground: #ffffff;
+    --destructive: #ff2e51;
+    --destructive-foreground: #ffffff;
+    --input: #150631;
+    --ring: #ff00ff;
+    --sidebar-background: #0a0118;
+    --sidebar-foreground: #9ca3af;
+    --sidebar-primary: #ff00ff;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #150631;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgba(255, 0, 255, 0.2);
+    --sidebar-ring: #ff00ff;
+  }
+}
 
 @layer base {
   * {
     @apply border-border;
   }
   body {
-    @apply box-border bg-background text-foreground;
+    @apply bg-[var(--background)] text-[var(--foreground)];
   }
 }
 
@@ -112,23 +129,114 @@ body {
 .font-inter {
   font-family: 'Inter', sans-serif;
 }
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
 
+/* Classes para o site BRUVII */
 @layer components {
+  /* Botões */
   .btn-primary {
-    @apply hover:bg-primary/90 transition-colors;
+    @apply bg-[var(--primary)] text-[var(--primary-foreground)] px-8 py-3 rounded hover:bg-[var(--primary-hover)] transition-colors;
   }
+  
+  .btn-outline {
+    @apply border border-[var(--primary)] text-[var(--foreground)] px-8 py-3 rounded hover:bg-[var(--primary-hover-10)] transition-colors;
+  }
+  
+  /* Layout */
+  .container-section {
+    @apply max-w-7xl mx-auto px-6;
+  }
+  
+  /* Títulos e textos */
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold mb-4;
+  }
+  
+  .section-divider {
+    @apply h-1 w-24 bg-[var(--primary)] mx-auto;
+  }
+  
+  .section-description {
+    @apply text-[var(--muted-foreground)] mt-6 max-w-2xl mx-auto;
+  }
+  
+  /* Cards e elementos de UI */
+  .card {
+    @apply bg-[var(--card-background)] p-8 rounded-lg border border-[var(--border)] hover:border-[var(--input-border)] transition-colors shadow-sm;
+  }
+  
+  .card-icon {
+    @apply w-16 h-16 bg-[var(--primary-hover-10)] rounded-full flex items-center justify-center mb-6 group-hover:bg-[var(--primary-hover-20)] transition-colors;
+  }
+  
+  .input-field {
+    @apply w-full bg-[var(--input-background)] border border-[var(--input-border)] rounded px-4 py-3 text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)];
+  }
+  
+  /* Tags para projetos */
+  .tech-tag {
+    @apply text-xs bg-[var(--primary-hover-20)] text-[var(--primary)] px-2 py-1 rounded;
+  }
+  
+  /* Ícones de contato */
+  .contact-icon-container {
+    @apply w-10 h-10 bg-[var(--primary-hover-10)] rounded-full flex items-center justify-center mr-4;
+  }
+  
+  .social-icon-link {
+    @apply w-10 h-10 bg-[var(--primary-hover-10)] rounded-full flex items-center justify-center hover:bg-[var(--primary-hover-20)] transition-colors;
+  }
+  
+  /* Componentes específicos */
   .time-input {
     @apply relative pr-10; /* padding-right para dar espaço ao ícone */
   }  
+  
   .time-input::-webkit-calendar-picker-indicator {
     @apply absolute right-2 cursor-pointer;
   }
+}
+
+/* Adicione estas regras no final do arquivo ou na seção @layer base */
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+  position: relative;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Garante que o conteúdo principal seja rolável */
+main, #__next, [data-nextjs-scroll-focus-boundary] {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Corrige problemas com elementos posicionados absolutamente */
+.absolute {
+  position: absolute;
+  z-index: auto;
+}
+
+/* Garante que as seções ocupem pelo menos a altura da viewport */
+section {
+  min-height: auto;
+  width: 100%;
+}
+
+/* Corrige problemas com o Navbar fixo */
+.fixed {
+  position: fixed;
+  z-index: 50;
+}
+
+/* Adiciona espaço para o Navbar fixo, se necessário */
+body.has-fixed-nav {
+  padding-top: 64px; /* Ajuste conforme a altura do seu Navbar */
 }

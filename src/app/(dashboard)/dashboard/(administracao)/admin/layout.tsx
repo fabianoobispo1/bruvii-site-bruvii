@@ -4,8 +4,8 @@ import { redirect } from 'next/navigation'
 import { auth } from '@/auth/auth'
 
 export const metadata: Metadata = {
-  title: 'Doctor exe',
-  description: 'Doctor exe',
+  title: 'Bruvii',
+  description: 'Bruvii',
 }
 
 export default async function DashboardLayout({

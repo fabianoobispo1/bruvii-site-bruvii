@@ -48,7 +48,7 @@ export function WhatsAppComponent() {
   const [mesageColor, setMesageColor] = useState('')
   const [messageType, setMessageType] = useState('string')
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
-  const [sessionName, setSessionName] = useState('doctorexe')
+  const [sessionName, setSessionName] = useState('BruviiSite')
 
   const [qrCodeImage, setQrCodeImage] = useState<string>('')
 

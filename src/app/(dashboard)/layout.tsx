@@ -6,8 +6,8 @@ import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 import { AppSidebar } from '@/components/app-sidebar'
 
 export const metadata: Metadata = {
-  title: 'Doctor exe',
-  description: 'Doctor exe',
+  title: 'Bruvii',
+  description: 'Bruvii Dashboard',
 }
 
 export default async function DashboardLayout({
