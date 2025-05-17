@@ -21,7 +21,7 @@ import { ScrollArea, ScrollBar } from './ui/scroll-area'
 import { Spinner } from './ui/spinner'
 
 interface Todo {
-  _id: string
+  id: string
   text: string
   isCompleted: boolean
   created_at: number
@@ -175,12 +175,12 @@ export function TodoList() {
               </TableRow>
             ) : todos && todos.length > 0 ? (
               todos.map((todo) => (
-                <TableRow key={todo._id}>
+                <TableRow key={todo.id}>
                   <TableCell>{todo.text}</TableCell>
                   <TableCell className="text-center">
                     <Checkbox
                       checked={todo.isCompleted}
-                      onCheckedChange={() => toggleTodo(todo._id)}
+                      onCheckedChange={() => toggleTodo(todo.id)}
                     />
                   </TableCell>
                   <TableCell className="text-center">
@@ -190,14 +190,14 @@ export function TodoList() {
                     <LoadingButton
                       className="w-32"
                       loading={loadingTodo}
-                      onClick={() => toggleTodo(todo._id)}
+                      onClick={() => toggleTodo(todo.id)}
                     >
                       {todo.isCompleted ? 'Desfazer' : 'Completo'}
                     </LoadingButton>
                     <LoadingButton
                       loading={loadingTodo}
                       variant={'destructive'}
-                      onClick={() => removeTodo(todo._id)}
+                      onClick={() => removeTodo(todo.id)}
                     >
                       <Trash className="h-4 w-4" />
                     </LoadingButton>
