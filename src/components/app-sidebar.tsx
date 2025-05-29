@@ -7,6 +7,7 @@ import {
   UserPen,
   NotebookPenIcon,
   ChevronsLeftRightEllipsisIcon,
+  Mail,
 } from 'lucide-react'
 import { signOut, useSession } from 'next-auth/react'
 import { useState } from 'react'
@@ -55,6 +56,11 @@ const items = [
     title: 'Perfil',
     url: '/dashboard/perfil',
     icon: UserPen,
+  },
+  {
+    title: 'Fale conosco',
+    url: '/dashboard/fale-conosco',
+    icon: Mail,
   },
   /*   {
     title: 'Seus arquivos',

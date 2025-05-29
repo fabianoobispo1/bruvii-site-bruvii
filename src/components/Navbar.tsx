@@ -14,42 +14,30 @@ export default function Navbar() {
   }, [])
 
   return (
-    <nav className="bg-[var(--background)] border-b border-[var(--primary)]/20 px-6 py-4">
+    <nav className="bg-background border-b border-primary/20 px-6 py-4">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <div className="flex items-center">
           <div className="text-3xl font-bold text-white">
             <span>B R U V I I</span>
-            <div className="h-1 w-20 bg-[var(--primary)] mt-1"></div>
+            <div className="h-1 w-20 bg-primary mt-1"></div>
           </div>
         </div>
 
         {/* Desktop Menu */}
         <div className="hidden md:flex space-x-8">
-          <a href="#" className="hover:text-[var(--primary)] transition-colors">
+          <a href="#" className="hover:text-primary transition-colors">
             Início
           </a>
-          <a
-            href="#services"
-            className="hover:text-[var(--primary)] transition-colors"
-          >
+          <a href="#services" className="hover:text-primary transition-colors">
             Serviços
           </a>
-          <a
-            href="#about"
-            className="hover:text-[var(--primary)] transition-colors"
-          >
+          <a href="#about" className="hover:text-primary transition-colors">
             Sobre
           </a>
-          <a
-            href="#projects"
-            className="hover:text-[var(--primary)] transition-colors"
-          >
+          <a href="#projects" className="hover:text-primary transition-colors">
             Projetos
           </a>
-          <a
-            href="#contact"
-            className="hover:text-[var(--primary)] transition-colors"
-          >
+          <a href="#contact" className="hover:text-primary transition-colors">
             Contato
           </a>
         </div>
@@ -89,33 +77,30 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="md:hidden mt-4 space-y-3 pb-3">
-          <a
-            href="#"
-            className="block hover:text-[var(--primary)] transition-colors"
-          >
+          <a href="#" className="block hover:text-primary transition-colors">
             Início
           </a>
           <a
             href="#services"
-            className="block hover:text-[var(--primary)] transition-colors"
+            className="block hover:text-primary transition-colors"
           >
             Serviços
           </a>
           <a
             href="#about"
-            className="block hover:text-[var(--primary)] transition-colors"
+            className="block hover:text-primary transition-colors"
           >
             Sobre
           </a>
           <a
             href="#projects"
-            className="block hover:text-[var(--primary)] transition-colors"
+            className="block hover:text-primary transition-colors"
           >
             Projetos
           </a>
           <a
             href="#contact"
-            className="block hover:text-[var(--primary)] transition-colors"
+            className="block hover:text-primary transition-colors"
           >
             Contato
           </a>

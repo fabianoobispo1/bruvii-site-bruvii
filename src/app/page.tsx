@@ -1,11 +1,13 @@
 'use client'
 import { useEffect } from 'react'
+import Image from 'next/image'
 
 import Navbar from '@/components/Navbar'
 import ServiceCard from '@/components/ServiceCard'
 import ProjectCard from '@/components/ProjectCard'
 import ContactInfo from '@/components/ContactInfo'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import FaleConoscoForm from '@/components/forms/fale-conosco-form'
 
 export default function HomePage() {
   // Adiciona um efeito para garantir que o scroll funcione corretamente
@@ -40,22 +42,22 @@ export default function HomePage() {
   }, [])
 
   return (
-    <ScrollArea className="min-h-screen bg-[var(--background)] text-white">
+    <ScrollArea className="min-h-screen bg-background text-white px-5">
       <Navbar />
 
       {/* Hero Section */}
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-[var(--primary)]/5 blur-3xl"></div>
-          <div className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-[var(--primary)]/5 blur-3xl"></div>
+          <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-primary/5 blur-3xl"></div>
+          <div className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-primary/5 blur-3xl"></div>
         </div>
 
-        <div className="container-section relative z-10">
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="flex flex-col md:flex-row items-center">
             <div className="w-full md:w-1/2 mb-10 md:mb-0">
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Transformamos <br />
-                <span className="text-[var(--primary)]">ideias</span> em <br />
+                <span className="text-primary">ideias</span> em <br />
                 realidade digital
               </h1>
               <p className="text-gray-300 text-lg mb-8">
@@ -64,50 +66,20 @@ export default function HomePage() {
                 Nossa missão é entregar soluções inovadoras que se adaptam às
                 necessidades do seu negócio.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <button className="btn-primary">Conheça nossos serviços</button>
-                <button className="btn-outline">Entre em contato</button>
-              </div>
-            </div>
-
-            <div className="w-full md:w-1/2 flex justify-center">
-              <div className="relative">
-                <div className="w-72 h-72 relative">
-                  {/* Geometric Design similar to the logo */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="relative w-48 h-48">
-                      {/* Top Triangle */}
-                      <div className="absolute top-0 left-0 right-0 mx-auto w-0 h-0 border-l-[60px] border-r-[60px] border-b-[104px] border-l-transparent border-r-transparent border-b-[var(--primary)]"></div>
-
-                      {/* Bottom Triangle */}
-                      <div className="absolute bottom-0 left-0 right-0 mx-auto w-0 h-0 border-l-[60px] border-r-[60px] border-t-[104px] border-l-transparent border-r-transparent border-t-[var(--primary)]/30"></div>
-
-                      {/* Horizontal Lines */}
-                      <div className="absolute top-1/4 w-full h-px bg-[var(--primary)]"></div>
-                      <div className="absolute top-2/4 w-full h-px bg-[var(--primary)]"></div>
-                      <div className="absolute top-3/4 w-full h-px bg-[var(--primary)]"></div>
-
-                      {/* Dots */}
-                      <div className="absolute top-1/4 left-0 w-2 h-2 rounded-full bg-[var(--primary)]"></div>
-                      <div className="absolute top-1/4 right-0 w-2 h-2 rounded-full bg-[var(--primary)]"></div>
-                      <div className="absolute top-3/4 left-0 w-2 h-2 rounded-full bg-[var(--primary)]"></div>
-                      <div className="absolute top-3/4 right-0 w-2 h-2 rounded-full bg-[var(--primary)]"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-20 bg-[var(--background-secondary)]">
-        <div className="container-section">
+      <section id="services" className="py-20 bg-background-secondary">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="section-title">Nossos Serviços</h2>
-            <div className="section-divider"></div>
-            <p className="section-description">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Nossos Serviços
+            </h2>
+            <div className="h-1 w-24 bg-primary mx-auto"></div>
+            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
               Oferecemos soluções personalizadas para atender às necessidades
               específicas do seu negócio, garantindo qualidade e inovação em
               cada projeto.
@@ -119,7 +91,7 @@ export default function HomePage() {
               icon={
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-[var(--primary)]"
+                  className="h-8 w-8 text-primary"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -140,7 +112,7 @@ export default function HomePage() {
               icon={
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-[var(--primary)]"
+                  className="h-8 w-8 text-primary"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -161,7 +133,7 @@ export default function HomePage() {
               icon={
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-[var(--primary)]"
+                  className="h-8 w-8 text-primary"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -182,7 +154,7 @@ export default function HomePage() {
               icon={
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-[var(--primary)]"
+                  className="h-8 w-8 text-primary"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -203,7 +175,7 @@ export default function HomePage() {
               icon={
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-[var(--primary)]"
+                  className="h-8 w-8 text-primary"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -224,7 +196,7 @@ export default function HomePage() {
               icon={
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-[var(--primary)]"
+                  className="h-8 w-8 text-primary"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -246,13 +218,13 @@ export default function HomePage() {
 
       {/* About Section */}
       <section id="about" className="py-20">
-        <div className="container-section">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center gap-12">
             <div className="w-full md:w-1/2 order-2 md:order-1">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Sobre a <span className="text-[var(--primary)]">BRUVII</span>
+                Sobre a <span className="text-primary">BRUVII</span>
               </h2>
-              <div className="h-1 w-16 bg-[var(--primary)] mb-6"></div>
+              <div className="h-1 w-16 bg-primary mb-6"></div>
               <p className="text-gray-300 mb-6">
                 A BRUVII Softwares nasceu da paixão por tecnologia e inovação.
                 Nossa equipe é formada por profissionais experientes e
@@ -267,64 +239,47 @@ export default function HomePage() {
                 crescimento e o sucesso.
               </p>
               <div className="grid grid-cols-2 gap-4 mt-8">
-                <div className="bg-[var(--card-background)] p-4 rounded-lg border border-[var(--primary)]/20">
-                  <div className="text-[var(--primary)] text-3xl font-bold">
-                    5+
-                  </div>
+                <div className="bg-card-background p-4 rounded-lg border border-primary/20">
+                  <div className="text-primary text-3xl font-bold">5+</div>
                   <div className="text-gray-300">Anos de Experiência</div>
                 </div>
-                <div className="bg-[var(--card-background)] p-4 rounded-lg border border-[var(--primary)]/20">
-                  <div className="text-[var(--primary)] text-3xl font-bold">
-                    100+
-                  </div>
+                <div className="bg-card-background p-4 rounded-lg border border-primary/20">
+                  <div className="text-primary text-3xl font-bold">100+</div>
                   <div className="text-gray-300">Projetos Entregues</div>
                 </div>
-                <div className="bg-[var(--card-background)] p-4 rounded-lg border border-[var(--primary)]/20">
-                  <div className="text-[var(--primary)] text-3xl font-bold">
-                    50+
-                  </div>
+                <div className="bg-card-background p-4 rounded-lg border border-primary/20">
+                  <div className="text-primary text-3xl font-bold">50+</div>
                   <div className="text-gray-300">Clientes Satisfeitos</div>
                 </div>
-                <div className="bg-[var(--card-background)] p-4 rounded-lg border border-[var(--primary)]/20">
-                  <div className="text-[var(--primary)] text-3xl font-bold">
-                    20+
-                  </div>
+                <div className="bg-card-background p-4 rounded-lg border border-primary/20">
+                  <div className="text-primary text-3xl font-bold">20+</div>
                   <div className="text-gray-300">Especialistas</div>
                 </div>
               </div>
             </div>
 
             <div className="w-full md:w-1/2 order-1 md:order-2 flex justify-center">
-              <div className="relative w-full max-w-md">
-                <div className="absolute inset-0 bg-[var(--primary)]/30 rounded-full blur-3xl opacity-20"></div>
-                <div className="relative border-2 border-[var(--primary)]/30 p-1 rounded-full">
-                  <div className="bg-[var(--card-background)] p-8 rounded-full relative overflow-hidden">
-                    <div className="w-64 h-64 mx-auto relative">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="text-center">
-                          <div className="text-6xl font-bold text-white">
-                            <span>B R U V I I</span>
-                          </div>
-                          <div className="h-1 w-32 bg-[var(--primary)] mx-auto my-4"></div>
-                          <div className="text-xl text-gray-300">SOFTWARES</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <Image
+                src="/preview_logo_oficial_sem_fundo.png" // Substitua pelo caminho da sua imagem
+                alt="Logo da empresa"
+                width={200}
+                height={100}
+                className="object-contain"
+              />
             </div>
           </div>
         </div>
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="py-20 bg-[var(--background-secondary)]">
-        <div className="container-section">
+      <section id="projects" className="py-20 bg-background-secondary">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="section-title">Nossos Projetos</h2>
-            <div className="section-divider"></div>
-            <p className="section-description">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Nossos Projetos
+            </h2>
+            <div className="h-1 w-24 bg-primary mx-auto"></div>
+            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
               Confira alguns dos nossos projetos mais recentes e como ajudamos
               nossos clientes a alcançar seus objetivos de negócio.
             </p>
@@ -351,18 +306,22 @@ export default function HomePage() {
           </div>
 
           <div className="text-center mt-12">
-            <button className="btn-outline">Ver todos os projetos</button>
+            <button className=" border border-primary text-foreground px-8 py-3 rounded hover:bg-primary-hover-10 transition-colors">
+              Ver todos os projetos
+            </button>
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
       <section id="contact" className="py-20">
-        <div className="container-section">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="section-title">Entre em Contato</h2>
-            <div className="section-divider"></div>
-            <p className="section-description">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Entre em Contato
+            </h2>
+            <div className="h-1 w-24 bg-primary mx-auto"></div>
+            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
               Pronto para elevar seu projeto ao próximo nível? Entre em contato
               conosco e vamos conversar sobre como podemos ajudar a transformar
               suas ideias em realidade.
@@ -371,59 +330,11 @@ export default function HomePage() {
 
           <div className="flex flex-col lg:flex-row gap-10">
             <div className="w-full lg:w-1/2">
-              <form>
-                <div className="mb-6">
-                  <label htmlFor="name" className="block text-gray-300 mb-2">
-                    Nome
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    className="input-field"
-                    placeholder="Seu nome"
-                  />
-                </div>
-                <div className="mb-6">
-                  <label htmlFor="email" className="block text-gray-300 mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    className="input-field"
-                    placeholder="Seu email"
-                  />
-                </div>
-                <div className="mb-6">
-                  <label htmlFor="subject" className="block text-gray-300 mb-2">
-                    Assunto
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    className="input-field"
-                    placeholder="Assunto da mensagem"
-                  />
-                </div>
-                <div className="mb-6">
-                  <label htmlFor="message" className="block text-gray-300 mb-2">
-                    Mensagem
-                  </label>
-                  <textarea
-                    id="message"
-                    rows={5}
-                    className="input-field"
-                    placeholder="Sua mensagem"
-                  ></textarea>
-                </div>
-                <button type="submit" className="btn-primary">
-                  Enviar Mensagem
-                </button>
-              </form>
+              <FaleConoscoForm />
             </div>
 
             <div className="w-full lg:w-1/2">
-              <div className="bg-[var(--card-background)] rounded-lg p-8 h-full">
+              <div className="bg-card-background rounded-lg p-8 h-full">
                 <h3 className="text-2xl font-bold mb-6">
                   Informações de Contato
                 </h3>
@@ -432,7 +343,7 @@ export default function HomePage() {
                     icon={
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5 text-[var(--primary)]"
+                        className="h-5 w-5 text-primary"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -448,10 +359,10 @@ export default function HomePage() {
                     title="Telefone"
                   >
                     <a
-                      href="tel:+5511912345678"
-                      className="text-white hover:text-[var(--primary)]"
+                      href="tel:+5532999348092"
+                      className="text-white hover:text-primary"
                     >
-                      +55 (11) 91234-5678
+                      +55 (32) 99934-8092
                     </a>
                   </ContactInfo>
 
@@ -459,7 +370,7 @@ export default function HomePage() {
                     icon={
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5 text-[var(--primary)]"
+                        className="h-5 w-5 text-primary"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -476,44 +387,10 @@ export default function HomePage() {
                   >
                     <a
                       href="mailto:contato@bruvii.com"
-                      className="text-white hover:text-[var(--primary)]"
+                      className="text-white hover:text-primary"
                     >
                       contato@bruvii.com
                     </a>
-                  </ContactInfo>
-
-                  <ContactInfo
-                    icon={
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5 text-[var(--primary)]"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                        />
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                        />
-                      </svg>
-                    }
-                    title="Endereço"
-                  >
-                    <address className="text-white not-italic">
-                      Avenida x, 1000
-                      <br />
-                      xxx, xxx - MG
-                      <br />
-                      CEP: 000000-000
-                    </address>
                   </ContactInfo>
                 </div>
 
@@ -521,35 +398,11 @@ export default function HomePage() {
                   <h4 className="text-xl font-bold mb-4">Siga-nos</h4>
                   <div className="flex space-x-4">
                     <a
-                      href="#"
-                      className="w-10 h-10 bg-[var(--primary)]/10 rounded-full flex items-center justify-center hover:bg-[var(--primary)]/20 transition-colors"
+                      href="https://www.instagram.com/bruvii_softwares"
+                      className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary/20 transition-colors"
                     >
                       <svg
-                        className="h-5 w-5 text-[var(--primary)]"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
-                      </svg>
-                    </a>
-                    <a
-                      href="#"
-                      className="w-10 h-10 bg-[var(--primary)]/10 rounded-full flex items-center justify-center hover:bg-[var(--primary)]/20 transition-colors"
-                    >
-                      <svg
-                        className="h-5 w-5 text-[var(--primary)]"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
-                      </svg>
-                    </a>
-                    <a
-                      href="#"
-                      className="w-10 h-10 bg-[var(--primary)]/10 rounded-full flex items-center justify-center hover:bg-[var(--primary)]/20 transition-colors"
-                    >
-                      <svg
-                        className="h-5 w-5 text-[var(--primary)]"
+                        className="h-5 w-5 text-primary"
                         fill="currentColor"
                         viewBox="0 0 24 24"
                       >
@@ -565,13 +418,13 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[var(--background-secondary)] py-10 border-t border-[var(--primary)]/20">
-        <div className="container-section">
+      <footer className="bg-background-secondary py-10 border-t border-primary/20">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="mb-6 md:mb-0">
               <div className="text-2xl font-bold text-white">
                 <span>B R U V I I</span>
-                <div className="h-1 w-16 bg-[var(--primary)] mt-1"></div>
+                <div className="h-1 w-16 bg-primary mt-1"></div>
               </div>
               <p className="text-gray-400 mt-2">
                 Transformando ideias em realidade digital

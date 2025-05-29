@@ -10,9 +10,9 @@ export default function ProjectCard({
   technologies,
 }: ProjectCardProps) {
   return (
-    <div className="bg-[var(--card-background)] rounded-lg overflow-hidden group">
+    <div className="bg-card-background rounded-lg overflow-hidden  group">
       <div className="h-48 bg-gray-700 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--primary)]/30 to-[#9900ff]/30 opacity-50"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-[#9900ff]/30 opacity-50"></div>
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-xl font-bold">{title}</div>
         </div>
@@ -24,7 +24,7 @@ export default function ProjectCard({
           {technologies.map((tech, index) => (
             <span
               key={index}
-              className="text-xs bg-[var(--primary)]/20 text-[var(--primary)] px-2 py-1 rounded"
+              className="text-xs bg-primary/20 text-primary px-2 py-1 rounded"
             >
               {tech}
             </span>
@@ -32,7 +32,7 @@ export default function ProjectCard({
         </div>
         <a
           href="#"
-          className="text-[var(--primary)] hover:underline font-medium inline-flex items-center"
+          className="text-primary hover:underline font-medium inline-flex items-center"
         >
           Ver detalhes
           <svg

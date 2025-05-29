@@ -60,6 +60,7 @@ export function TodoList() {
   }, [session, toast, isLoading])
 
   useEffect(() => {
+    console.log('✔️')
     if (session && isLoading) {
       loadTodos()
     }

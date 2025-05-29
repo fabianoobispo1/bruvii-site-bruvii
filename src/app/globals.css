@@ -91,7 +91,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply box-border bg-background text-foreground;
   }
 }
 
@@ -129,113 +129,26 @@ body {
 .font-inter {
   font-family: 'Inter', sans-serif;
 }
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
 
-/* Classes para o site BRUVII */
 @layer components {
-  /* Botões */
   .btn-primary {
-    @apply bg-primary text-primary-foreground px-8 py-3 rounded hover:bg-[hsl(var(--primary-hover))] transition-colors;
+    @apply hover:bg-primary/90 transition-colors;
   }
-  
-  .btn-outline {
-    @apply border border-primary text-foreground px-8 py-3 rounded hover:bg-[hsl(var(--primary-hover-10))] transition-colors;
-  }
-  
-  /* Layout */
-  .container-section {
-    @apply max-w-7xl mx-auto px-6;
-  }
-  
-  /* Títulos e textos */
-  .section-title {
-    @apply text-3xl md:text-4xl font-bold mb-4;
-  }
-  
-  .section-divider {
-    @apply h-1 w-24 bg-primary mx-auto;
-  }
-  
-  .section-description {
-    @apply text-muted-foreground mt-6 max-w-2xl mx-auto;
-  }
-  
-  /* Cards e elementos de UI */
-  .card {
-    @apply bg-[hsl(var(--card-background))] p-8 rounded-lg border border-border hover:border-[hsl(var(--input-border))] transition-colors shadow-sm;
-  }
-  
-  .card-icon {
-    @apply w-16 h-16 bg-[hsl(var(--primary-hover-10))] rounded-full flex items-center justify-center mb-6 group-hover:bg-[hsl(var(--primary-hover-20))] transition-colors;
-  }
-  
-  .input-field {
-    @apply w-full bg-[hsl(var(--input-background))] border border-[hsl(var(--input-border))] rounded px-4 py-3 text-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary;
-  }
-  
-  /* Tags para projetos */
-  .tech-tag {
-    @apply text-xs bg-[hsl(var(--primary-hover-20))] text-primary px-2 py-1 rounded;
-  }
-  
-  /* Ícones de contato */
-  .contact-icon-container {
-    @apply w-10 h-10 bg-[hsl(var(--primary-hover-10))] rounded-full flex items-center justify-center mr-4;
-  }
-  
-  .social-icon-link {
-    @apply w-10 h-10 bg-[hsl(var(--primary-hover-10))] rounded-full flex items-center justify-center hover:bg-[hsl(var(--primary-hover-20))] transition-colors;
-  }
-  
-  /* Componentes específicos */
   .time-input {
     @apply relative pr-10; /* padding-right para dar espaço ao ícone */
   }  
-  
   .time-input::-webkit-calendar-picker-indicator {
     @apply absolute right-2 cursor-pointer;
   }
+
+
 }
 
-/* Adicione estas regras no final do arquivo ou na seção @layer base */
-html, body {
-  height: 100%;
-  overflow-x: hidden;
-  position: relative;
-}
-
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-/* Garante que o conteúdo principal seja rolável */
-main, #__next, [data-nextjs-scroll-focus-boundary] {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  overflow-y: auto;
-}
-
-/* Corrige problemas com elementos posicionados absolutamente */
-.absolute {
-  position: absolute;
-  z-index: auto;
-}
-
-/* Garante que as seções ocupem pelo menos a altura da viewport */
-section {
-  min-height: auto;
-  width: 100%;
-}
-
-/* Corrige problemas com o Navbar fixo */
-.fixed {
-  position: fixed;
-  z-index: 50;
-}
-
-/* Adiciona espaço para o Navbar fixo, se necessário */
-body.has-fixed-nav {
-  padding-top: 64px; /* Ajuste conforme a altura do seu Navbar */
-}

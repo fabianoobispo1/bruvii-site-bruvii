@@ -10,8 +10,8 @@ export default function ServiceCard({
   description,
 }: ServiceCardProps) {
   return (
-    <div className="card group">
-      <div className="w-16 h-16 bg-[var(--primary)]/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-[var(--primary)]/20 transition-colors">
+    <div className="bg-card-background p-8 rounded-lg border border-border hover:border-input-border transition-colors shadow-sm group">
+      <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
         {icon}
       </div>
       <h3 className="text-xl font-bold mb-3">{title}</h3>
