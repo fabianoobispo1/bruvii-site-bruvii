@@ -30,11 +30,11 @@ export default function NotFound() {
     // Garantir que o scroll funcione
     document.body.style.overflow = 'auto'
     document.documentElement.style.overflow = 'auto'
-    
+
     const interval = setInterval(() => {
       setCurrentJoke((prev) => (prev + 1) % jokes.length)
     }, 4000)
-    
+
     return () => {
       clearInterval(interval)
     }
