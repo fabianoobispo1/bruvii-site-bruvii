@@ -1,445 +1,204 @@
 'use client'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
-import Navbar from '@/components/Navbar'
-import ServiceCard from '@/components/ServiceCard'
-import ProjectCard from '@/components/ProjectCard'
-import ContactInfo from '@/components/ContactInfo'
-import { ScrollArea } from '@/components/ui/scroll-area'
-import FaleConoscoForm from '@/components/forms/fale-conosco-form'
-
 export default function HomePage() {
-  // Adiciona um efeito para garantir que o scroll funcione corretamente
+  const [dots, setDots] = useState('')
+
   useEffect(() => {
-    // Remover qualquer overflow: hidden que possa estar sendo aplicado ao body
-    document.body.style.overflow = 'auto'
-    document.documentElement.style.overflow = 'auto'
+    const interval = setInterval(() => {
+      setDots((prev) => (prev.length >= 3 ? '' : prev + '.'))
+    }, 500)
 
-    // Habilitar rolagem suave para links de âncora
-    const handleAnchorClick = (e: MouseEvent) => {
-      const href = (e.currentTarget as HTMLAnchorElement).getAttribute('href')
-      if (href?.startsWith('#')) {
-        e.preventDefault()
-        const targetId = href.substring(1)
-        const targetElement = document.getElementById(targetId)
-        if (targetElement) {
-          targetElement.scrollIntoView({ behavior: 'smooth' })
-        }
-      }
-    } // Adicionar event listeners para links de âncora
-    const anchorLinks = document.querySelectorAll('a[href^="#"]')
-    anchorLinks.forEach((link) => {
-      link.addEventListener('click', handleAnchorClick as EventListener)
-    })
-
-    return () => {
-      // Limpar event listeners
-      anchorLinks.forEach((link) => {
-        link.removeEventListener('click', handleAnchorClick as EventListener)
-      })
-    }
+    return () => clearInterval(interval)
   }, [])
 
   return (
-    <ScrollArea className="min-h-screen bg-background text-white px-5">
-      <Navbar />
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-x-hidden">
+      {/* Elementos de fundo animados */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-10 left-4 sm:top-20 sm:left-20 w-32 h-32 sm:w-64 sm:h-64 md:w-96 md:h-96 rounded-full bg-blue-500/10 blur-3xl animate-pulse"></div>
+        <div
+          className="absolute bottom-10 right-4 sm:bottom-20 sm:right-20 w-24 h-24 sm:w-48 sm:h-48 md:w-80 md:h-80 rounded-full bg-purple-500/10 blur-3xl animate-pulse"
+          style={{ animationDelay: '1s' }}
+        ></div>
+        <div
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 sm:w-40 sm:h-40 md:w-64 md:h-64 rounded-full bg-teal-500/10 blur-3xl animate-pulse"
+          style={{ animationDelay: '2s' }}
+        ></div>
+      </div>
 
-      {/* Hero Section */}
-      <section className="relative py-20 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-primary/5 blur-3xl"></div>
-          <div className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-primary/5 blur-3xl"></div>
-        </div>
+      <div className="relative z-10 min-h-screen flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-4xl mx-auto w-full">
+          {/* Logo */}
+          <div className="mb-8 sm:mb-12 flex justify-center">
+            <Image
+              src="/preview_logo_oficial_sem_fundo.png"
+              alt="BRUVII Logo"
+              width={300}
+              height={150}
+              className="object-contain animate-fade-in w-48 h-24 sm:w-64 sm:h-32 md:w-80 md:h-40"
+              priority
+            />
+          </div>
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="flex flex-col md:flex-row items-center">
-            <div className="w-full md:w-1/2 mb-10 md:mb-0">
-              <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                Transformamos <br />
-                <span className="text-primary">ideias</span> em <br />
-                realidade digital
-              </h1>
-              <p className="text-gray-300 text-lg mb-8">
-                Estamos empolgados em compartilhar nossa jornada na criação de
-                softwares personalizados que transformam ideias em realidade.
-                Nossa missão é entregar soluções inovadoras que se adaptam às
-                necessidades do seu negócio.
-              </p>
+          {/* Título Principal */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-teal-400 bg-clip-text text-transparent animate-fade-in">
+            B R U V I I
+          </h1>
+
+          {/* Subtítulo */}
+          <h2
+            className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-light mb-6 sm:mb-8 text-gray-300 animate-fade-in"
+            style={{ animationDelay: '0.3s' }}
+          >
+            Softwares & Tecnologia
+          </h2>
+
+          {/* Mensagem Em Construção */}
+          <div
+            className="bg-slate-800/60 backdrop-blur-sm rounded-2xl p-6 sm:p-8 md:p-12 border border-slate-700/50 shadow-2xl animate-fade-in max-w-full"
+            style={{ animationDelay: '0.6s' }}
+          >
+            <div className="flex items-center justify-center mb-6">
+              <div className="animate-spin rounded-full h-8 w-8 sm:h-12 sm:w-12 border-b-2 border-blue-400"></div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Services Section */}
-      <section id="services" className="py-20 bg-background-secondary">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Nossos Serviços
-            </h2>
-            <div className="h-1 w-24 bg-primary mx-auto"></div>
-            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
-              Oferecemos soluções personalizadas para atender às necessidades
-              específicas do seu negócio, garantindo qualidade e inovação em
-              cada projeto.
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-4 text-blue-400">
+              Site em Construção
+            </h3>
+
+            <p className="text-base sm:text-lg md:text-xl text-gray-300 mb-6 sm:mb-8 leading-relaxed">
+              Estamos trabalhando duro para trazer algo incrível para você{dots}
+              <br className="hidden sm:block" />
+              <span className="block sm:inline">
+                Nossa nova página estará disponível em breve!
+              </span>
             </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <ServiceCard
-              icon={
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-primary"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                  />
-                </svg>
-              }
-              title="Desenvolvimento Web"
-              description="Criamos websites e aplicações web responsivas, focadas em usabilidade e performance, utilizando as mais modernas tecnologias do mercado."
-            />
+            {/* Características em destaque */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+              <div className="p-3 sm:p-4 bg-slate-700/30 rounded-lg border border-slate-600/50">
+                <div className="text-blue-400 text-xl sm:text-2xl mb-2">💻</div>
+                <h4 className="font-semibold mb-2 text-sm sm:text-base">
+                  Desenvolvimento Web
+                </h4>
+                <p className="text-xs sm:text-sm text-gray-400">
+                  Soluções modernas e responsivas
+                </p>
+              </div>
 
-            <ServiceCard
-              icon={
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-primary"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
-                  />
-                </svg>
-              }
-              title="Aplicativos Mobile"
-              description="Desenvolvemos aplicativos nativos e híbridos para iOS e Android, com foco em experiência do usuário e desempenho em todos os dispositivos."
-            />
-
-            <ServiceCard
-              icon={
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-primary"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                  />
-                </svg>
-              }
-              title="Análise de Dados"
-              description="Transformamos dados em insights valiosos para seu negócio, utilizando técnicas avançadas de análise e visualização de dados."
-            />
-
-            <ServiceCard
-              icon={
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-primary"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
-                  />
-                </svg>
-              }
-              title="Software Personalizado"
-              description="Desenvolvemos soluções sob medida para atender às necessidades específicas do seu negócio, otimizando processos e aumentando a eficiência."
-            />
-
-            <ServiceCard
-              icon={
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-primary"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 10V3L4 14h7v7l9-11h-7z"
-                  />
-                </svg>
-              }
-              title="Integração de Sistemas"
-              description="Conectamos diferentes sistemas e aplicações para criar um fluxo de trabalho integrado e eficiente para sua empresa."
-            />
-
-            <ServiceCard
-              icon={
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-8 w-8 text-primary"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2-2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                  />
-                </svg>
-              }
-              title="Segurança Digital"
-              description="Implementamos soluções de segurança robustas para proteger seus dados e sistemas contra ameaças digitais."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-center gap-12">
-            <div className="w-full md:w-1/2 order-2 md:order-1">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Sobre a <span className="text-primary">BRUVII</span>
-              </h2>
-              <div className="h-1 w-16 bg-primary mb-6"></div>
-              <p className="text-gray-300 mb-6">
-                A BRUVII Softwares nasceu da paixão por tecnologia e inovação.
-                Nossa equipe é formada por profissionais experientes e
-                dedicados, comprometidos em entregar soluções de alta qualidade
-                que atendam às expectativas dos nossos clientes.
-              </p>
-              <p className="text-gray-300 mb-6">
-                Nossa missão é entregar soluções inovadoras que se adaptam às
-                necessidades do seu negócio. Trabalhamos em estreita colaboração
-                com nossos clientes para entender seus desafios e objetivos,
-                desenvolvendo softwares personalizados que impulsionam o
-                crescimento e o sucesso.
-              </p>
-              <div className="grid grid-cols-2 gap-4 mt-8">
-                <div className="bg-card-background p-4 rounded-lg border border-primary/20">
-                  <div className="text-primary text-3xl font-bold">5+</div>
-                  <div className="text-gray-300">Anos de Experiência</div>
+              <div className="p-3 sm:p-4 bg-slate-700/30 rounded-lg border border-slate-600/50">
+                <div className="text-purple-400 text-xl sm:text-2xl mb-2">
+                  📱
                 </div>
-                <div className="bg-card-background p-4 rounded-lg border border-primary/20">
-                  <div className="text-primary text-3xl font-bold">100+</div>
-                  <div className="text-gray-300">Projetos Entregues</div>
-                </div>
-                <div className="bg-card-background p-4 rounded-lg border border-primary/20">
-                  <div className="text-primary text-3xl font-bold">50+</div>
-                  <div className="text-gray-300">Clientes Satisfeitos</div>
-                </div>
-                <div className="bg-card-background p-4 rounded-lg border border-primary/20">
-                  <div className="text-primary text-3xl font-bold">20+</div>
-                  <div className="text-gray-300">Especialistas</div>
-                </div>
+                <h4 className="font-semibold mb-2 text-sm sm:text-base">
+                  Apps Mobile
+                </h4>
+                <p className="text-xs sm:text-sm text-gray-400">
+                  Aplicativos para iOS e Android
+                </p>
+              </div>
+
+              <div className="p-3 sm:p-4 bg-slate-700/30 rounded-lg border border-slate-600/50 sm:col-span-2 lg:col-span-1">
+                <div className="text-teal-400 text-xl sm:text-2xl mb-2">⚙️</div>
+                <h4 className="font-semibold mb-2 text-sm sm:text-base">
+                  Software Personalizado
+                </h4>
+                <p className="text-xs sm:text-sm text-gray-400">
+                  Soluções sob medida
+                </p>
               </div>
             </div>
 
-            <div className="w-full md:w-1/2 order-1 md:order-2 flex justify-center">
-              <Image
-                src="/preview_logo_oficial_sem_fundo.png" // Substitua pelo caminho da sua imagem
-                alt="Logo da empresa"
-                width={200}
-                height={100}
-                className="object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="py-20 bg-background-secondary">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Nossos Projetos
-            </h2>
-            <div className="h-1 w-24 bg-primary mx-auto"></div>
-            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
-              Confira alguns dos nossos projetos mais recentes e como ajudamos
-              nossos clientes a alcançar seus objetivos de negócio.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <ProjectCard
-              title="Sistema de Gerenciamento"
-              description="Desenvolvemos um sistema completo de gerenciamento para uma empresa de logística, otimizando seus processos e aumentando a eficiência operacional."
-              technologies={['React', 'Node.js', 'MongoDB']}
-            />
-
-            <ProjectCard
-              title="E-commerce Personalizado"
-              description="Criamos uma plataforma de e-commerce completa e personalizada para uma marca de moda, com foco em experiência do usuário e otimização de conversões."
-              technologies={['Next.js', 'Stripe', 'PostgreSQL']}
-            />
-
-            <ProjectCard
-              title="Aplicativo de Saúde"
-              description="Desenvolvemos um aplicativo mobile para uma clínica de saúde, permitindo agendamento de consultas, acesso a resultados de exames e comunicação com médicos."
-              technologies={['React Native', 'Firebase', 'Express']}
-            />
-          </div>
-
-          <div className="text-center mt-12">
-            <button className=" border border-primary text-foreground px-8 py-3 rounded hover:bg-primary-hover-10 transition-colors">
-              Ver todos os projetos
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Entre em Contato
-            </h2>
-            <div className="h-1 w-24 bg-primary mx-auto"></div>
-            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
-              Pronto para elevar seu projeto ao próximo nível? Entre em contato
-              conosco e vamos conversar sobre como podemos ajudar a transformar
-              suas ideias em realidade.
-            </p>
-          </div>
-
-          <div className="flex flex-col lg:flex-row gap-10">
-            <div className="w-full lg:w-1/2">
-              <FaleConoscoForm />
-            </div>
-
-            <div className="w-full lg:w-1/2">
-              <div className="bg-card-background rounded-lg p-8 h-full">
-                <h3 className="text-2xl font-bold mb-6">
-                  Informações de Contato
-                </h3>
-                <div className="space-y-6">
-                  <ContactInfo
-                    icon={
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5 text-primary"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                        />
-                      </svg>
-                    }
-                    title="Telefone"
+            {/* Informações de Contato */}
+            <div className="border-t border-slate-600/50 pt-6 sm:pt-8">
+              <p className="text-gray-400 mb-4 text-sm sm:text-base">
+                Entre em contato conosco:
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+                <a
+                  href="mailto:contato@bruvii.com"
+                  className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm sm:text-base"
+                >
+                  <svg
+                    className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
                   >
-                    <a
-                      href="tel:+5532999348092"
-                      className="text-white hover:text-primary"
-                    >
-                      +55 (32) 99934-8092
-                    </a>
-                  </ContactInfo>
+                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                  </svg>
+                  <span className="break-all">contato@bruvii.com</span>
+                </a>
 
-                  <ContactInfo
-                    icon={
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5 text-primary"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                        />
-                      </svg>
-                    }
-                    title="Email"
+                <a
+                  href="tel:+5532999348092"
+                  className="flex items-center gap-2 text-purple-400 hover:text-purple-300 transition-colors text-sm sm:text-base"
+                >
+                  <svg
+                    className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
                   >
-                    <a
-                      href="mailto:contato@bruvii.com"
-                      className="text-white hover:text-primary"
-                    >
-                      contato@bruvii.com
-                    </a>
-                  </ContactInfo>
-                </div>
+                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                  </svg>
+                  +55 (32) 99934-8092
+                </a>
 
-                <div className="mt-8">
-                  <h4 className="text-xl font-bold mb-4">Siga-nos</h4>
-                  <div className="flex space-x-4">
-                    <a
-                      href="https://www.instagram.com/bruvii_softwares"
-                      className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary/20 transition-colors"
-                    >
-                      <svg
-                        className="h-5 w-5 text-primary"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.689-.07-4.948 0-3.259.014-3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
+                <a
+                  href="https://www.instagram.com/bruvii_softwares"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-teal-400 hover:text-teal-300 transition-colors text-sm sm:text-base"
+                >
+                  <svg
+                    className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.689-.07-4.948 0-3.259.014-3.668.072-4.948.2-4.358 2.618-6.78 6.98-6.98 1.281-.058 1.689-.072 4.948-.072 3.259 0 3.668.014 4.948.072 4.354.2 6.782 2.618 6.979 6.98.059 1.28.073 1.689.073 4.948 0 3.259-.014 3.667-.072 4.947-.196 4.354-2.617 6.78-6.979 6.98-1.281.059-1.69.073-4.949.073zm0-5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.40s-.644-1.44-1.439-1.40z" />
+                  </svg>
+                  @bruvii_softwares
+                </a>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Footer */}
-      <footer className="bg-background-secondary py-10 border-t border-primary/20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="mb-6 md:mb-0">
-              <div className="text-2xl font-bold text-white">
-                <span>B R U V I I</span>
-                <div className="h-1 w-16 bg-primary mt-1"></div>
-              </div>
-              <p className="text-gray-400 mt-2">
-                Transformando ideias em realidade digital
-              </p>
-            </div>
-            <div className="text-gray-400 text-center md:text-right">
-              <p>
-                &copy; {new Date().getFullYear()} BRUVII Softwares. Todos os
-                direitos reservados.
-              </p>
-              <p className="mt-2">Desenvolvido com ❤️ pela equipe BRUVII</p>
-            </div>
+          {/* Footer */}
+          <div
+            className="mt-8 sm:mt-12 text-gray-500 animate-fade-in text-center"
+            style={{ animationDelay: '0.9s' }}
+          >
+            <p className="text-xs sm:text-sm">
+              &copy; {new Date().getFullYear()} BRUVII Softwares. Todos os
+              direitos reservados.
+            </p>
+            <p className="mt-2 text-xs sm:text-sm">
+              Transformando ideias em realidade digital
+            </p>
           </div>
         </div>
-      </footer>
-    </ScrollArea>
+      </div>
+
+      {/* Estilos CSS para animações */}
+      <style jsx>{`
+        @keyframes fade-in {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .animate-fade-in {
+          animation: fade-in 0.8s ease-out forwards;
+          opacity: 0;
+        }
+      `}</style>
+    </div>
   )
 }
