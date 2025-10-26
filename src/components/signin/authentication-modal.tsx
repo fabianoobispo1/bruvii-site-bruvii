@@ -9,8 +9,8 @@ import { fetchMutation, fetchQuery } from 'convex/nextjs' */
 
 import UserAuthForm from '@/components/forms/user-auth-form'
 import UserRegisterForm from '@/components/forms/user-register-form'
-import { /* Button, */ buttonVariants } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
+// import { /* Button, */ buttonVariants } from '@/components/ui/button'
+// import { cn } from '@/lib/utils'
 /* import { useToast } from '@/hooks/use-toast' */
 
 /* import {
@@ -90,7 +90,7 @@ export default function AuthenticationModal() {
   } */
   return (
     <>
-      <button
+      {/* <button
         onClick={() => {
           button === 'Cadastrar' ? setButton('Login') : setButton('Cadastrar')
         }}
@@ -100,7 +100,7 @@ export default function AuthenticationModal() {
         )}
       >
         {button}
-      </button>
+      </button> */}
 
       <div className="flex h-full items-center p-4 lg:p-8">
         <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
