@@ -43,6 +43,9 @@ export default function HomePage() {
     <ScrollArea className="min-h-screen bg-background text-white px-5">
       {/* Hero Section - Em Breve */}
       <section className="relative py-20 overflow-hidden">
+        <h1 className="text-4xl font-bold mb-6">
+          Bruvii - Soluções digitais para seu negócio
+        </h1>
         <div className="absolute inset-0 z-0">
           <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-primary/5 blur-3xl animate-pulse"></div>
           <div className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-primary/5 blur-3xl animate-pulse delay-1000"></div>
