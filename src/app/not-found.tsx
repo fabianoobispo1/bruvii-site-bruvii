@@ -33,7 +33,7 @@ export default function NotFound() {
 
     const interval = setInterval(() => {
       setCurrentJoke((prev) => (prev + 1) % jokes.length)
-    }, 4000)
+    }, 40000)
 
     return () => {
       clearInterval(interval)
