@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { hash } from 'bcryptjs'
 import { useRouter } from 'next/navigation'
 
 import { useToast } from '@/hooks/use-toast'
@@ -109,11 +108,8 @@ export default function ResetPasswordForm({
     setLoading(true)
     console.log(data)
 
-    let password = ''
-    const newPassword = data.password
-    if (newPassword) {
-      password = await hash(newPassword, 6)
-    }
+    // Envia a senha para o backend fazer o hash (nunca faça hash no client)
+    const password = data.password
 
     await api.patch('/users/update-password', {
       userId: data.id,
@@ -129,7 +125,7 @@ export default function ResetPasswordForm({
     })
 
     router.push('/entrar')
-    setLoading(true)
+    setLoading(false)
   }
 
   if (loadingData) {
