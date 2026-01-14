@@ -20,7 +20,7 @@
     --input-background: 0 0% 100%;
     --accent: 280 100% 40%;
     --radius: 0.5rem;
-    
+
     /* Cores adicionais */
     --card: 270 100% 98%;
     --card-foreground: 280 85% 12%;
@@ -43,7 +43,7 @@
     --sidebar-border: 300 100% 41% / 0.2;
     --sidebar-ring: 300 100% 41%;
   }
-  
+
   .dark {
     /* Tema escuro com rosa como cor principal */
     --background: 270 90% 7%;
@@ -61,7 +61,7 @@
     --input-background: 275 80% 11%;
     --accent: 280 100% 50%;
     --radius: 0.5rem;
-    
+
     /* Cores adicionais */
     --card: 275 80% 11%;
     --card-foreground: 0 0% 100%;
@@ -144,11 +144,8 @@ body {
   }
   .time-input {
     @apply relative pr-10; /* padding-right para dar espaço ao ícone */
-  }  
+  }
   .time-input::-webkit-calendar-picker-indicator {
     @apply absolute right-2 cursor-pointer;
   }
-
-
 }
-

@@ -1,5 +1,5 @@
 'use client'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
 import Navbar from '@/components/Navbar'
@@ -10,6 +10,135 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import FaleConoscoForm from '@/components/forms/fale-conosco-form'
 
 export default function HomePage() {
+  // Estado para a nuvem de palavras
+  const [wordCloud, setWordCloud] = useState<
+    Array<{
+      word: string
+      top: number
+      left: number
+      fontSize: string
+      color: string
+      opacity: number
+    }>
+  >([])
+
+  // Gerar nuvem de palavras aleatória
+  useEffect(() => {
+    const words = ['inovação', 'eficiência', 'confiabilidade', 'escalabilidade']
+    const fontSizes = ['text-2xl', 'text-3xl', 'text-4xl']
+    const fontSizeValues = {
+      'text-2xl': { width: 16, height: 32 },
+      'text-3xl': { width: 20, height: 38 },
+      'text-4xl': { width: 24, height: 45 },
+    }
+    const colors = [
+      'text-primary',
+      'text-blue-500',
+      'text-purple-500',
+      'text-cyan-500',
+      'text-indigo-500',
+      'text-violet-500',
+    ]
+
+    // Função para verificar se duas palavras se sobrepõem com margem maior
+    const isOverlapping = (
+      word1: any,
+      word2: any,
+      containerWidth: number,
+      containerHeight: number,
+    ) => {
+      const padding = 30 // Espaço maior entre palavras
+
+      // Calcula as dimensões reais baseadas no tamanho da fonte
+      const word1Dims =
+        fontSizeValues[word1.fontSize as keyof typeof fontSizeValues]
+      const word2Dims =
+        fontSizeValues[word2.fontSize as keyof typeof fontSizeValues]
+
+      const word1Width = word1.word.length * word1Dims.width
+      const word1Height = word1Dims.height
+      const word2Width = word2.word.length * word2Dims.width
+      const word2Height = word2Dims.height
+
+      // Converte porcentagens para pixels
+      const word1Left = (word1.left * containerWidth) / 100
+      const word1Top = (word1.top * containerHeight) / 100
+      const word2Left = (word2.left * containerWidth) / 100
+      const word2Top = (word2.top * containerHeight) / 100
+
+      // Verifica sobreposição em ambos os eixos
+      const horizontalOverlap = !(
+        word1Left + word1Width + padding < word2Left ||
+        word2Left + word2Width + padding < word1Left
+      )
+
+      const verticalOverlap = !(
+        word1Top + word1Height + padding < word2Top ||
+        word2Top + word2Height + padding < word1Top
+      )
+
+      return horizontalOverlap && verticalOverlap
+    }
+
+    const generateWordCloud = () => {
+      const containerWidth = 800 // Largura aproximada do container
+      const containerHeight = 320 // Altura do container (h-80 = 320px)
+      const placedWords: any[] = []
+      const maxAttempts = 100
+
+      for (const word of words) {
+        let placed = false
+        let attempts = 0
+
+        while (!placed && attempts < maxAttempts) {
+          const fontSize =
+            fontSizes[Math.floor(Math.random() * fontSizes.length)]
+          const dims = fontSizeValues[fontSize as keyof typeof fontSizeValues]
+          const wordWidth = word.length * dims.width
+
+          // Limita a posição para garantir que a palavra não saia da área
+          const maxLeft = 100 - (wordWidth / containerWidth) * 100 - 5
+          const maxTop = 100 - (dims.height / containerHeight) * 100 - 5
+
+          const candidate = {
+            word,
+            top: Math.random() * Math.max(maxTop - 10, 50) + 5,
+            left: Math.random() * Math.max(maxLeft - 10, 50) + 5,
+            fontSize,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            opacity: Math.random() * 0.3 + 0.65,
+          }
+
+          // Verifica se sobrepõe com palavras já colocadas
+          const hasOverlap = placedWords.some((placedWord) =>
+            isOverlapping(
+              candidate,
+              placedWord,
+              containerWidth,
+              containerHeight,
+            ),
+          )
+
+          if (!hasOverlap) {
+            placedWords.push(candidate)
+            placed = true
+          }
+
+          attempts++
+        }
+
+        // Se não conseguir posicionar, não adiciona a palavra
+        if (!placed) {
+          console.warn(`Não foi possível posicionar a palavra: ${word}`)
+        }
+      }
+
+      return placedWords
+    }
+
+    setWordCloud(generateWordCloud())
+  }, [])
+
   // Adiciona um efeito para garantir que o scroll funcione corretamente
   useEffect(() => {
     // Remover qualquer overflow: hidden que possa estar sendo aplicado ao body
@@ -238,23 +367,28 @@ export default function HomePage() {
                 desenvolvendo softwares personalizados que impulsionam o
                 crescimento e o sucesso.
               </p>
-              <div className="grid grid-cols-2 gap-4 mt-8">
-                <div className="bg-card-background p-4 rounded-lg border border-primary/20">
-                  <div className="text-primary text-3xl font-bold">5+</div>
-                  <div className="text-gray-300">Anos de Experiência</div>
-                </div>
-                <div className="bg-card-background p-4 rounded-lg border border-primary/20">
-                  <div className="text-primary text-3xl font-bold">100+</div>
-                  <div className="text-gray-300">Projetos Entregues</div>
-                </div>
-                <div className="bg-card-background p-4 rounded-lg border border-primary/20">
-                  <div className="text-primary text-3xl font-bold">50+</div>
-                  <div className="text-gray-300">Clientes Satisfeitos</div>
-                </div>
-                <div className="bg-card-background p-4 rounded-lg border border-primary/20">
-                  <div className="text-primary text-3xl font-bold">20+</div>
-                  <div className="text-gray-300">Especialistas</div>
-                </div>
+
+              {/* Nuvem de Palavras */}
+              <div className="relative h-80 mt-8 bg-gradient-to-br from-card-background/30 to-background-secondary/20 rounded-lg p-6">
+                {/* Elementos decorativos */}
+                <div className="absolute top-4 right-4 w-20 h-20 rounded-full bg-primary/5 blur-2xl"></div>
+                <div className="absolute bottom-6 left-6 w-24 h-24 rounded-full bg-blue-500/5 blur-2xl"></div>
+                <div className="absolute top-1/2 left-1/3 w-16 h-16 rounded-full bg-purple-500/5 blur-xl"></div>
+
+                {/* Palavras da nuvem */}
+                {wordCloud.map((item, index) => (
+                  <div
+                    key={index}
+                    className={`absolute ${item.fontSize} ${item.color} font-bold hover:scale-110 hover:opacity-100 transition-all duration-300 cursor-default select-none`}
+                    style={{
+                      top: `${item.top}%`,
+                      left: `${item.left}%`,
+                      opacity: item.opacity,
+                    }}
+                  >
+                    {item.word}
+                  </div>
+                ))}
               </div>
             </div>
 

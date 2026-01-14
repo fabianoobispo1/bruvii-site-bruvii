@@ -48,7 +48,12 @@ export default async function RootLayout({
         />
       </head>
       <body className={'font-inter overflow-hidden'}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} forcedTheme="dark">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          forcedTheme="dark"
+        >
           <SessionProvider>
             <NextTopLoader showSpinner={false} />
             <Toaster />
