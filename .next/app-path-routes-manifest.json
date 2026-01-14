@@ -1,0 +1,21 @@
+{
+  "/api/whatsapp/getNumber/route": "/api/whatsapp/getNumber",
+  "/api/whatsapp/qrcode/route": "/api/whatsapp/qrcode",
+  "/api/whatsapp/sendMessage/route": "/api/whatsapp/sendMessage",
+  "/api/whatsapp/start/route": "/api/whatsapp/start",
+  "/api/whatsapp/status/route": "/api/whatsapp/status",
+  "/api/whatsapp/terminate/route": "/api/whatsapp/terminate",
+  "/api/auth/[...nextauth]/route": "/api/auth/[...nextauth]",
+  "/_not-found/page": "/_not-found",
+  "/(public_routes)/reset/[resetSenha]/page": "/reset/[resetSenha]",
+  "/(public_routes)/teste/page": "/teste",
+  "/page": "/",
+  "/(dashboard)/dashboard/configwhatsapp/page": "/dashboard/configwhatsapp",
+  "/(dashboard)/dashboard/fale-conosco/page": "/dashboard/fale-conosco",
+  "/(dashboard)/dashboard/lista/page": "/dashboard/lista",
+  "/(dashboard)/dashboard/page": "/dashboard",
+  "/(dashboard)/dashboard/perfil/page": "/dashboard/perfil",
+  "/(dashboard)/dashboard/(administracao)/admin/administradores/page": "/dashboard/admin/administradores",
+  "/(dashboard)/dashboard/(administracao)/admin/page": "/dashboard/admin",
+  "/(public_routes)/entrar/page": "/entrar"
+}
